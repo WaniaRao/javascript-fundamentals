@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DearDiary - Your Personal Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">✿</span>
+            <span>DearDiary</span>
+        </div>
+        <div class="top-right">
+            <span class="today-date" id="headerDate"></span>
+            <button class="profile-button" id="profileBtn">♡</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="left-column">
+            <div class="calendar-card">
+                <div class="calendar-heading">
+                    <div>
+                        <p class="small-label">YOUR JOURNAL</p>
+                        <h2 id="monthYear">December 2026</h2>
+                    </div>
+                    <div class="calendar-actions">
+                        <button id="prevMonth">‹</button>
+                        <button id="nextMonth">›</button>
+                    </div>
+                </div>
+
+                <div class="weekdays">
+                    <span>MON</span><span>TUE</span><span>WED</span>
+                    <span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div class="calendar-legend">
+                    <span><i class="dot peach-dot"></i> Selected day</span>
+                    <span><i class="dot orange-dot"></i> Has entry</span>
+                </div>
+            </div>
+
+            <div class="stats-card">
+                <p class="small-label">YOUR JOURNEY</p>
+                <h3>A little progress every day ✨</h3>
+                <div class="stats-row">
+                    <div>
+                        <strong id="totalEntries">0</strong>
+                        <span>Total entries</span>
+                    </div>
+                    <div>
+                        <strong id="monthEntries">0</strong>
+                        <span>This month</span>
+                    </div>
+                    <div>
+                        <strong id="daysWritten">0</strong>
+                        <span>Days written</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-card">
+                <span class="quote-mark">“</span>
+                <p>Give yourself the same kindness you give to others.</p>
+                <small>A LITTLE REMINDER FOR YOU</small>
+            </div>
+        </section>
+
+        <section class="right-column">
+
+            <div class="welcome-row">
+                <div>
+                    <p class="small-label">YOUR PERSONAL SPACE</p>
+                    <h1>Hello, beautiful soul <span>☀</span></h1>
+                    <p class="subtitle">Your thoughts deserve a place to bloom.</p>
+                </div>
+                <div class="date-bubble" id="selectedDateLabel"></div>
+            </div>
+
+            <div class="diary-card">
+                <div class="diary-card-heading">
+                    <div>
+                        <p class="small-label">YOUR DAILY MOMENTS</p>
+                        <h2 id="editorTitle">Today's Diary</h2>
+                    </div>
+                    <span class="flower-icon">✿</span>
+                </div>
+
+                <label for="entryTitle">Give your day a title</label>
+                <input type="text" id="entryTitle" placeholder="A little moment from today...">
+
+                <label>How are you feeling?</label>
+                <div class="mood-options" id="moodOptions">
+                    <button class="mood-option active" data-mood="Happy">
+                        <span>😊</span><small>Happy</small>
+                    </button>
+                    <button class="mood-option" data-mood="Calm">
+                        <span>😌</span><small>Calm</small>
+                    </button>
+                    <button class="mood-option" data-mood="Sad">
+                        <span>🥺</span><small>Sad</small>
+                    </button>
+                    <button class="mood-option" data-mood="Excited">
+                        <span>🤩</span><small>Excited</small>
+                    </button>
+                    <button class="mood-option" data-mood="Loved">
+                        <span>🥰</span><small>Loved</small>
+                    </button>
+                </div>
+
+                <label for="entryText">Write your heart out</label>
+                <textarea id="entryText" rows="6" placeholder="Dear diary, today was..."></textarea>
+
+                <div class="editor-bottom">
+                    <span id="wordCount">0 words</span>
+                    <button class="save-button" id="saveBtn">Save My Entry ✨</button>
+                </div>
+                <button class="cancel-edit" id="cancelEdit">Cancel editing</button>
+            </div>
+
+            <div class="entries-section">
+                <div class="entries-heading">
+                    <div>
+                        <p class="small-label">LITTLE MEMORIES</p>
+                        <h2>Your Diary Entries</h2>
+                    </div>
+                    <span class="entry-count" id="entryCount">0 memories</span>
+                </div>
+
+                <div class="search-row">
+                    <input type="search" id="searchInput" placeholder="Search your memories...">
+                    <select id="moodFilter">
+                        <option value="All">All moods</option>
+                        <option value="Happy">Happy</option>
+                        <option value="Calm">Calm</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Excited">Excited</option>
+                        <option value="Loved">Loved</option>
+                    </select>
+                </div>
+
+                <div id="entriesList" class="entries-list"></div>
+            </div>
+
+        </section>
+
+        <aside class="profile-card" id="profilePanel">
+            <div class="profile-top">
+                <button id="closeProfile" class="close-profile">×</button>
+                <div class="avatar">♡</div>
+                <h2>My Little Space</h2>
+                <p>Your personal diary corner</p>
+            </div>
+
+            <div class="premium-banner">
+                <span>💎</span>
+                <div>
+                    <strong>Make memories matter</strong>
+                    <small>Your thoughts, your safe space.</small>
+                </div>
+            </div>
+
+            <p class="settings-label">SETTINGS</p>
+
+            <div class="setting-item">
+                <span>🌙 &nbsp; Dark theme</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span>🔔 &nbsp; Notifications</span>
+                <label class="switch">
+                    <input type="checkbox" id="notificationToggle" checked>
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <span>📖 &nbsp; Total memories</span>
+                <strong id="profileTotal">0</strong>
+            </div>
+
+            <div class="profile-note">
+                "Every page is a little piece of you." ♡
+            </div>
+        </aside>
+
+    </main>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="confirm-modal">
+            <div class="modal-icon">♡</div>
+            <h2>Delete this memory?</h2>
+            <p>This little memory will be removed from your diary.</p>
+            <div class="modal-buttons">
+                <button id="cancelDelete">Keep it</button>
+                <button id="confirmDelete">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Your memory has been saved! ✨</div>
+
+    <footer>
+        Made with love & little memories ♡
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
