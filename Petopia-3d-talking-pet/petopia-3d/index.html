@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petopia — Your Little World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>petopia</span></div>
+      <div class="side-label">YOUR LITTLE WORLD</div>
+      <button class="nav-item active" data-room="home"><span>⌂</span> My Home</button>
+      <button class="nav-item" data-room="kitchen"><span>♨</span> Kitchen</button>
+      <button class="nav-item" data-room="play"><span>✿</span> Playroom</button>
+      <button class="nav-item" data-room="bath"><span>◌</span> Bathroom</button>
+      <button class="nav-item" data-room="bed"><span>☾</span> Bedroom</button>
+      <button class="nav-item" data-room="garden"><span>❀</span> Garden</button>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-spark">✦</div>
+          <strong>Little moments,<br>big memories.</strong>
+          <span>Take care of your best friend.</span>
+        </div>
+        <div class="profile"><div class="profile-avatar">W</div><div><b>Pet Parent</b><small>Level 1 · New friend</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow" id="room-eyebrow">YOUR COZY SPACE</div><h1 id="room-title">Home sweet home <span>♡</span></h1></div>
+        <div class="top-actions"><div class="coin-pill">✦ <b id="coins">120</b> <small>coins</small></div><button class="icon-btn" id="sound-toggle" title="Toggle sound">♫</button></div>
+      </header>
+
+      <section class="game-layout">
+        <div class="world-card">
+          <div class="world-topline"><div class="live-dot"></div><span id="scene-caption">Milo is having a lovely day</span><span class="weather">☀  24°</span></div>
+          <div id="scene-wrap">
+            <div id="scene-loading"><div class="loader"></div><span>Building your little world...</span></div>
+            <canvas id="game-canvas"></canvas>
+            <div class="scene-tag" id="scene-tag">HOME · DAYTIME</div>
+            <div class="bubble-message" id="bubble-message">Hey bestie! ✨</div>
+            <div class="action-toast" id="action-toast"></div>
+          </div>
+          <div class="world-footer">
+            <div class="pet-identity"><div class="pet-avatar" id="pet-avatar">🐱</div><div><strong id="pet-display-name">Milo</strong><small id="pet-mood">Feeling happy</small></div></div>
+            <div class="quick-actions">
+              <button class="quick-btn" data-action="pet"><span>♡</span> Pet</button>
+              <button class="quick-btn" data-action="talk"><span>♫</span> Talk</button>
+              <button class="quick-btn" data-action="dance"><span>✧</span> Dance</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right-panel">
+          <section class="panel-section pet-picker">
+            <div class="section-heading"><div><small>MEET YOUR FRIEND</small><h2>Choose a pet</h2></div><span class="tiny-count">05</span></div>
+            <div class="pet-options" id="pet-options">
+              <button class="pet-option selected" data-pet="cat"><span>🐱</span><small>Cat</small></button>
+              <button class="pet-option" data-pet="dog"><span>🐶</span><small>Dog</small></button>
+              <button class="pet-option" data-pet="bunny"><span>🐰</span><small>Bunny</small></button>
+              <button class="pet-option" data-pet="fox"><span>🦊</span><small>Fox</small></button>
+              <button class="pet-option" data-pet="panda"><span>🐼</span><small>Panda</small></button>
+            </div>
+            <label class="field-label" for="pet-name">GIVE YOUR PET A NAME</label>
+            <div class="name-row"><input id="pet-name" maxlength="14" value="Milo" placeholder="Pet's name"><button id="save-name">✓</button></div>
+            <label class="field-label">PICK A FUR COLOR</label>
+            <div class="color-options" id="color-options">
+              <button class="color-dot selected" data-color="#d99b70" style="--swatch:#d99b70"></button>
+              <button class="color-dot" data-color="#f2d8b7" style="--swatch:#f2d8b7"></button>
+              <button class="color-dot" data-color="#8e7770" style="--swatch:#8e7770"></button>
+              <button class="color-dot" data-color="#e9a4b7" style="--swatch:#e9a4b7"></button>
+              <button class="color-dot" data-color="#9bb8a2" style="--swatch:#9bb8a2"></button>
+              <button class="color-dot" data-color="#b5a4dc" style="--swatch:#b5a4dc"></button>
+            </div>
+          </section>
+
+          <section class="panel-section needs-section">
+            <div class="section-heading"><div><small>DAILY CARE</small><h2>Pet's needs</h2></div><span class="status-pill">LIVE</span></div>
+            <div class="need-row"><div class="need-icon hunger">♨</div><div class="need-info"><div><b>Hunger</b><span id="hunger-value">78%</span></div><div class="meter"><i id="hunger-bar" style="width:78%"></i></div></div></div>
+            <div class="need-row"><div class="need-icon energy">☾</div><div class="need-info"><div><b>Energy</b><span id="energy-value">82%</span></div><div class="meter"><i id="energy-bar" style="width:82%"></i></div></div></div>
+            <div class="need-row"><div class="need-icon hygiene">✧</div><div class="need-info"><div><b>Cleanliness</b><span id="clean-value">90%</span></div><div class="meter"><i id="clean-bar" style="width:90%"></i></div></div></div>
+            <div class="need-row"><div class="need-icon joy">♡</div><div class="need-info"><div><b>Happiness</b><span id="happy-value">92%</span></div><div class="meter"><i id="happy-bar" style="width:92%"></i></div></div></div>
+          </section>
+
+          <section class="panel-section activity-section">
+            <div class="section-heading"><div><small>MAKE A MEMORY</small><h2>Today's activities</h2></div></div>
+            <div class="activity-grid">
+              <button class="activity-btn" data-action="feed"><span class="activity-icon food">🥣</span><b>Feed</b><small>Kitchen</small></button>
+              <button class="activity-btn" data-action="fetch"><span class="activity-icon ball">🎾</span><b>Play</b><small>Playroom</small></button>
+              <button class="activity-btn" data-action="bath"><span class="activity-icon water">🫧</span><b>Bath</b><small>Bathroom</small></button>
+              <button class="activity-btn" data-action="sleep"><span class="activity-icon moon">🌙</span><b>Sleep</b><small>Bedroom</small></button>
+              <button class="activity-btn" data-action="walk"><span class="activity-icon leaf">🌿</span><b>Walk</b><small>Garden</small></button>
+              <button class="activity-btn" data-action="treat"><span class="activity-icon treat">🍪</span><b>Treat</b><small>Little snack</small></button>
+            </div>
+          </section>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>✦ PETOPIA</span><span>A little love makes a happy home.</span><span id="clock">YOUR LITTLE WORLD</span></footer>
+    </main>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
